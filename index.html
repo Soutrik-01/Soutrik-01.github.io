@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soutrik Sarangi</title>
+<meta name="author" content="Soutrik Sarangi">
+<meta name="description" content="Soutrik Sarangi: machine learning theory, set functions, reinforcement learning theory and information retrieval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700&display=swap">
+<style>
+/*
+  VOICE   plain academic homepage in the Google Sites style
+  IDEA    a site with a blue top bar of tabs, a solid banner carrying the page title, then a white page of text
+  PICTURE a round portrait beside the name in a flat-colour banner (About tab only)
+  COLOUR  #3579BA bar, #1f4e7a banner, #212121 text on white, links underlined in the text colour
+  TYPE    Montserrat for the bar and banner, Bitter for everything else; LAYOUT one centred 760px column
+*/
+:root{color-scheme:light;--bar:#3579BA;--banner:#1f4e7a;--ink:#212121;--muted:#6b6b6b;--rule:#e3e3e3}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.5}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--bar)}
+b,strong{font-weight:700}
+p{margin:0 0 .9rem}
+
+/* Top bar with tabs */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;height:56px;background:var(--bar);display:flex;align-items:stretch;justify-content:space-between;padding:0 max(16px,3vw);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.site-name{display:flex;align-items:center;font-family:'Montserrat',Arial,sans-serif;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
+.site-name:hover{color:#fff}
+.tabs{display:flex;align-items:stretch;gap:4px}
+.tab{position:relative;display:flex;align-items:center;padding:0 14px;color:#fff;text-decoration:none;font-size:16px;opacity:.92}
+.tab:hover{color:#fff;opacity:1;background:rgba(255,255,255,.08)}
+.tab.active{font-weight:700;opacity:1}
+.tab.active::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:4px;background:#fff}
+.tab:focus-visible,.site-name:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+/* Banner (flat colour, no image) */
+.banner{margin-top:56px;background:var(--banner);color:#fff;display:flex;align-items:center;justify-content:center;min-height:clamp(150px,24vw,240px);padding:32px 20px}
+.banner-inner{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,48px);max-width:900px}
+.banner.photo-right .banner-inner{flex-direction:row-reverse}
+.banner-photo{display:block;flex:none;width:clamp(120px,14vw,170px);height:clamp(120px,14vw,170px);border-radius:50%;object-fit:cover;overflow:hidden;border:4px solid rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.25);background:#dfe6ee}
+.banner-text{text-align:left}
+.banner:not(.with-photo) .banner-text{text-align:center}
+.banner h1{margin:0;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.1;text-wrap:balance}
+.banner-sub{margin:.6rem 0 0;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(15px,1.6vw,19px);opacity:.85}
+
+/* Page column */
+.page{max-width:760px;margin:0 auto;padding:40px 24px 24px}
+.label{font-weight:700}
+.section{margin-top:2.6rem}
+.section h2{font-size:clamp(24px,3.2vw,30px);font-weight:700;line-height:1.2;margin:0 0 1rem}
+.todo{color:#9a9a9a}
+a.todo{text-decoration-style:dotted}
+
+/* Lists: news, papers, research entries, awards */
+.list{margin:0;padding-left:1.15rem;list-style:square}
+.list li{margin-bottom:.55rem;padding-left:.15rem}
+.list li::marker{font-size:.8em}
+.paper-title{font-weight:700;color:#000}
+.paper-title.todo{color:#9a9a9a}
+.links{white-space:nowrap}
+.venue{font-weight:700}
+.note{color:var(--muted);font-size:.95rem;margin-top:.6rem}
+.news .date{font-weight:700}
+
+/* Footer */
+footer{max-width:760px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px;margin-top:3rem}
+
+@media (max-width:600px){
+  .topbar{height:52px;padding:0 10px}
+  .banner{margin-top:52px;padding:28px 18px}
+  .banner .banner-inner,.banner.photo-right .banner-inner{flex-direction:column;gap:16px}
+  .banner .banner-text{text-align:center}
+  .site-name{font-size:17px}
+  .tab{padding:0 10px;font-size:15px}
+  .page{padding:28px 18px 16px}
+  .links{white-space:normal}
+}
+</style>
+</head>
+<body>
+<!--
+  HOW THIS FILE IS ORGANISED (search for these markers to jump around)
+    "TOP BAR"         your name on the left and the tab buttons (About, Research) on the right
+    "BANNER"/"PHOTO"  the dark band: your photo, name and the short line under it (shown on the About tab)
+    "PAGE: ABOUT"     the About tab: intro, Email / Links / Keywords lines, then the sections below
+      "NEWS"          one <li> per item, newest first
+      "PUBLICATIONS"  one <li> per paper, newest first
+      "PREPRINTS"     same format; move an <li> up to Publications once the paper is accepted
+      "AWARDS"        one <li> per award or honor
+    "PAGE: RESEARCH"  the Research tab: one <li> per project page or blog post
+  The big title in the blue banner comes from data-title="..." on each page.
+  To hide a section, add the word hidden to its tag, e.g. <section class="section" id="preprints" hidden>
+  Grey text has class="todo" (a placeholder). Delete the class once you fill it in.
+  Links written as href="#" are placeholders too: put the real address in.
+-->
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <a class="site-name" href="#about">Soutrik Sarangi</a>
+  <nav class="tabs" aria-label="Pages">
+    <a class="tab" href="#about" data-tab="about">About</a>
+    <a class="tab" href="#research" data-tab="research">Research</a>
+  </nav>
+</header>
+
+<!-- ===================== BANNER ===================== -->
+<!-- Photo on the right instead of the left: change class="banner" to class="banner photo-right" -->
+<div class="banner" id="banner">
+  <div class="banner-inner">
+    <!-- PHOTO: put your photo at images/profile.jpg, then replace the whole <svg>...</svg> below with:
+         <img src="images/profile.jpg" class="banner-photo" alt="Soutrik Sarangi" data-about-only> -->
+    <img src="images/profile.jpg" class="banner-photo" alt="Soutrik Sarangi" data-about-only>
+    <div class="banner-text">
+      <h1 id="banner-title">Soutrik Sarangi</h1>
+      <!-- <p class="banner-sub" data-about-only>Machine learning researcher &middot; Microsoft Research Labs India</p> -->
+    </div>
+  </div>
+</div>
+
+<main class="page">
+
+  <!-- ===================== PAGE: ABOUT ===================== -->
+  <div data-page="about" data-title="Soutrik Sarangi">
+
+    <p>Hello! I am a machine learning researcher, currently working as a Research Sciences Intern affiliated with <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/">Microsoft Research Labs India</a>, where I work with <a href="https://sinhagaurav.github.io/">Gaurav Sinha</a> on RL for language models. Previously, I was an undergrad at IIT Bombay where I worked with <a href="https://abir-de.github.io/">Abir De (IITB)</a> and <a href="https://nadavdym.github.io/">Nadav Dym (Technion)</a> on questions related to learning on structured data with applications to Information Retrieval.</p>
+
+    <p>For my current research at MSR, I study problems arising from Generative Retrieval and LLM post-training. Currently I'm focusing on modeling contrastive learning and preference-based optimization in a bandit framework with the goal of coming up with more principled approaches. Previously I worked on various topics in geometric deep learning, ranging from deep weight spaces to questions on embedding of structured data, ANN search and canonicalization.</p>
+    <p>I graduated with a major in Math from <a href="https://www.iitb.ac.in/">IIT Bombay</a>, with an extensive coursework in mathematics and computer science, and research experience in both theoretical and empirical aspects of machine learning. <b>I am applying to PhD programs in 2026/27 cycle</b>, mainly on areas related to RL for language models, geometric deep learning and ML theory.</p>
+
+    <p><span class="label">Email</span>: <a href="mailto:soutriksarangi14@gmail.com" class="todo">soutriksarangi14@gmail.com</a></p>
+    <p><span class="label">Links</span>: <a href="https://scholar.google.com/citations?user=7MmI6iwAAAAJ&hl=en">Google Scholar</a>, <a href="https://www.linkedin.com/in/soutrik-sarangi-01745718b">LinkedIn</a>, <a href="cv.pdf">CV</a></p>
+    <p><span class="label">Interests</span>: Reinforcement Learning and LLM post training, Information Retrieval, Learning on Structured Data, Geometric Deep Learning, Machine Learning Theory</p>
+
+    <!-- ===================== NEWS ===================== -->
+    <section class="section news" id="news">
+      <h2>News</h2>
+      <ul class="list">
+        <li><span class="date"> Dec 2026</span>: I shall be attending NeurIPS in Sydney to present our work.</li>
+        <li><span class="date">Sept 2026</span>: Our paper on Interaction-based submodular functions got accepted at <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/148925/">NeurIPS 2026</a> in Sydney, Australia.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== PUBLICATIONS ===================== -->
+    <!-- Pattern for one paper:
+         <li><span class="paper-title">Title</span> <span class="links">[<a href="...">arXiv</a>] [<a href="...">PDF</a>]</span><br>
+             Author One, <b>Soutrik Sarangi</b>, Author Three<br>
+             <span class="venue">Venue Year</span></li> -->
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <ul class="list">
+       <li>
+          <span class="paper-title">A Cross-Interaction Neural Architecture for Submodular Functions</span> <span class="links">[<a href="https://openreview.net/forum?id=uBVOypPlGr#discussion">paper</a>] [<a href="https://neurips.cc/virtual/2026/loc/sydney/poster/148925">conference</a>] [<a href="https://github.com/Soutrik-01/SubmodInt">code</a>]</span><br>
+          <b>Soutrik Sarangi</b>, Aditya Singh, Vansh Maheshwari, Abir De<br>
+          <span class="venue">NeurIPS 2026</span>
+        </li>
+        <li>
+          <span class="paper-title">Monotone and Separable Set Functions: Characterizations and Neural Models</span> <span class="links">[<a href="https://arxiv.org/abs/2510.23634">paper</a>] [<a href="https://neurips.cc/virtual/2025/poster/118025">conference</a>] [<a href="https://github.com/structlearning/MASNET">code</a>]</span><br>
+          <b>Soutrik Sarangi</b>, Yonatan Sverdlov, Nadav Dym, Abir De<br>
+          <span class="venue">NeurIPS 2025</span>
+        </li>
+        <li>
+          <span class="paper-title">Learning Right Monotone Permutation Matrices for Neural Subsequence Search</span> <span class="links">[<a href="https://proceedings.mlr.press/v300/kohli26a.html">paper</a>] [<a href="https://virtual.aistats.org/virtual/2026/poster/13618">conference</a>] [<a href="https://github.com/BhavyaKohli/OPAS">code</a>]</span><br>
+          Bhavya Kohli, <b>Soutrik Sarangi</b>, Aziz Shameem, Abir De<br>
+          <span class="venue">AISTATS 2026</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== PREPRINTS ===================== -->
+    <section class="section" id="preprints">
+      <h2>Preprints</h2>
+      <ul class="list">
+        <li>
+          <span class="paper-title todo">Finite Probes Suffice: Identifiability and Universality for Weight-Space Learning</span> <span class="links">[<a href="https://arxiv.org/pdf/2609.33901">arXiv</a>]</span><br>
+          <b>Soutrik Sarangi</b>, Yonatan Sverdlov, Adir Dayan, Haggai Maron, Nadav Dym<br>
+          <span class="venue">Preprint, 2026</span>
+        </li>
+        <li>
+          <span class="paper-title todo">LexiCan: Lexicographic Canonicalization of Point Clouds for Machine Learning Applications</span> <span class="links">[<a href="https://arxiv.org/pdf/2610.15171">arXiv</a>]</span><br>
+          Daniel Sanchez, Djordje Mihajlovic, Federica Valeau, Luka Benić, Raghuwansh Raj, <b>Soutrik Sarangi</b>, Snir Hordan<br>
+          <span class="venue">Preprint, 2026</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== AWARDS ===================== -->
+    <!-- Pattern: <li><b>Award name</b> for what it recognised, by <a href="...">Institution</a> (Year)</li> -->
+    <section class="section" id="awards">
+      <h2>Awards and Honors</h2>
+      <ul class="list">
+        <li><b class="todo">Indian National Math Olympiad (INMO) awardee</b> <span class="todo">for being amongst top 30 math students in India, by National Math Olympiad Program (HBCSE and TIFR)</HBCSE-TIFR> (2019)</span></li>
+        <li><b class="todo">Kishore Vaigyanik Protsahan Yojana (KVPY) fellowship</b> <span class="todo">for academic excellence in science, by Govt. of India (2019, 2020)</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===================== PAGE: RESEARCH ===================== -->
+  <!-- Pattern for one entry:
+       <li><span class="paper-title"><a href="LINK">Title</a></span><br>
+           One or two sentences on what it is about.<br>
+           <span class="links">[<a href="LINK">blog</a>]</span></li> -->
+  <div data-page="research" data-title="Research" hidden>
+    <p>Project pages and blog posts about my work.</p>
+    <ul class="list">
+      <li>
+        <span class="paper-title"><a href="https://soutrik-01.github.io/masnet-web/">MASNET: Monotone and Separating Set Functions</a></span><br>
+        An illustrated explainer of our NeurIPS 2025 paper: when a set embedding can preserve containment exactly, and the MASNET model built on that characterization.<br>
+        <span class="links">[<a href="https://soutrik-01.github.io/masnet-web/">project page</a>] [<a href="https://arxiv.org/abs/2510.23634">arXiv</a>]</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>&copy; 2026 Soutrik Sarangi</footer>
+
+<script>
+{
+  // Tabs: each data-page block is one tab; the address (#about, #research) picks which one shows.
+  const pages = {};
+  for (const el of document.querySelectorAll('[data-page]')) pages[el.dataset.page] = el;
+  const tabs = document.querySelectorAll('[data-tab]');
+  const bannerTitle = document.getElementById('banner-title');
+
+  const show = () => {
+    const hash = location.hash.slice(1);
+    const name = pages[hash] ? hash : 'about';
+    for (const key in pages) pages[key].hidden = key !== name;
+    for (const t of tabs) {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    }
+    const title = pages[name].dataset.title || 'Soutrik Sarangi';
+    bannerTitle.textContent = title;
+    for (const el of document.querySelectorAll('[data-about-only]')) el.hidden = name !== 'about';
+    document.getElementById('banner').classList.toggle('with-photo', name === 'about');
+    document.title = name === 'about' ? 'Soutrik Sarangi' : title + ' – Soutrik Sarangi';
+    const target = hash && !pages[hash] ? document.getElementById(hash) : null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  // Placeholder links (href="#") stay put until you add the real address.
+  for (const a of document.querySelectorAll('a[href="#"]')) a.addEventListener('click', e => e.preventDefault());
+}
+</script>
+</body>
+</html>
